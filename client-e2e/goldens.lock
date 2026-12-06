@@ -509,6 +509,8 @@ file_mention/tab_keeps_popup_open 982a148f6033
 
 file_mention/vertical_caret_completion f017ea2887ed
 
+footer/cache_gauge 208dff649707
+
 footer/copy_path 42a3f404d5b6
 
 footer/usage_after_model_switch a00c87388936
