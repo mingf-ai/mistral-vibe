@@ -207,6 +207,8 @@ result-*
 !.vibe/skills/write-vibe-adr/**
 !.vibe/skills/write-vibe-tests/
 !.vibe/skills/write-vibe-tests/**
+!.vibe/skills/apply-customization-patch/
+!.vibe/skills/apply-customization-patch/**
 !.vibe/skills/release-cli/
 !.vibe/skills/release-cli/**
 !.vibe/skills/update-vibe-docs/
