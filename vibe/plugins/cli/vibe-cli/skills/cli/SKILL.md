@@ -57,7 +57,7 @@ popup, reverse-search matches and the queued prompts.
 | `Alt+B`, `Ctrl+Left`, `Alt+Left` / `Alt+F`, `Ctrl+Right`, `Alt+Right` | Caret one word left / right |
 | `Ctrl+A` / `Home` / `Cmd+Left`, `Ctrl+E` / `End` / `Cmd+Right` | Caret to line start / end |
 | `Ctrl+P` / `Up`, `Ctrl+N` / `Down` | Previous / next line; on the first or last line, recall prompt history (see Prompt History) |
-| `PgUp` / `PgDn` | Caret one page up / down |
+| `Shift+PgUp` / `Shift+PgDn` | Caret one page up / down |
 | `Backspace`, `Ctrl+H` / `Delete`, `Ctrl+D` | Delete one character left / right (`Ctrl+D` on an empty prompt quits) |
 | `Ctrl+W`, `Ctrl+Backspace`, `Alt+Backspace`, `Ctrl+Alt+H` | Delete the word left |
 | `Alt+D`, `Ctrl+Delete`, `Alt+Delete` | Delete the word right |
@@ -83,7 +83,8 @@ Other keys in the main view:
 | `Esc` | Interrupt the turn; twice on an empty prompt opens rewind, twice on a draft clears it |
 | `Ctrl+C` / `Ctrl+D` / `Ctrl+Z` | Interrupt or quit / quit on an empty prompt / suspend (see Exit) |
 | `Shift+Tab` | Cycle the approval policy; clicking the mode on the input box, or `Enter` on it in navigation mode, opens the mode picker: `Enter` switches the session and saves it as `default_approval_policy`, `s` switches this session only. While the agent asks several questions at once, `Tab`/`Shift+Tab` (or `←→`, or a click on a tab) switch between them instead |
-| `Shift+Up/Down` | Scroll the transcript |
+| `Shift+Up/Down` | Scroll the transcript one row |
+| `PageUp/PageDown` | Scroll the transcript one page |
 | `Ctrl+O` | Expand or collapse every tool group and result |
 | `Ctrl+X` | Navigation mode. It starts on the conversation's newest item, its whole block tinted (inside an open group, from the item's own column): `↑↓` (or `jk`) walk messages, tool calls, groups and `Worked for` groups, `→`/`l` unfolds an item then steps into an open group, `←`/`h` folds it then steps back to its group, `Space`/`Enter` folds or unfolds (on a subagent call, `Enter` opens its view and `Space` folds it), `c` copies the item as shown, `m` copies an answer's Markdown, `r` rewinds to a prompt; in a resumed session, `↑` on the oldest loaded item pages older history in, as scrolling to the top does. `↓` past the newest item reaches the status rail chips (their jump letters work throughout), then the input box's model, thinking level and mode, then the footer's working directory and context gauge, where `Enter` opens the chip, `/model`, `/thinking`, the mode picker or `/context`, or copies the working directory. Throughout the mode a letter leads each of these targets, shifting them by two cells: `e` model, `i` thinking level, `a` mode, `w` copies the working directory, `x` context; like the chips' letters they work from anywhere in the mode, the conversation included, and closing what a letter opened (or a copy) puts the cursor back where it was, on the message, chip or target. `Esc` leaves. Without mouse capture, the empty input box shows `Ctrl+X navigate` |
 | `Ctrl+T` | Start or stop voice recording (with voice mode on) |

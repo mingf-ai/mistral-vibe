@@ -229,6 +229,7 @@ fn draw_base(app: &mut App, f: &mut Frame, area: ratatui::layout::Rect) {
     .split(area);
 
     app.view.input_area = chunks[4];
+    app.view.transcript_height = chunks[0].height;
     // A child view swaps the rendered transcript in the same scroll region.
     let viewed_child = app.subagents.viewed_subagent_id.clone();
     let mut swapped = false;

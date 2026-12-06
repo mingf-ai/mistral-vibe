@@ -1585,6 +1585,8 @@ scroll/jump_to_bottom a2a75e2ad8f2
 
 scroll/mouse_scroll ef0110fa6619
 
+scroll/page_keys 835593c969c1
+
 scroll/scroll a927c730c53b
 
 scroll/scrollbar b6d53544a742
