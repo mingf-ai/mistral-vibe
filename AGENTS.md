@@ -4,6 +4,14 @@ Conventions for AI agents and humans contributing to **Mistral Vibe** — a CLI 
 
 Layout: Unified Harness Core and Runtime are external dependencies that execute and persist sessions; `vibe/app_server` hosts sessions and exposes product features and RPCs to every client, including Vibe Desktop; `vibe/core` retains shared config, tool, permission and other utilities; `vibe/cli-rust` is the terminal UI (Rust, Ratatui), a thin client over `vibe-app-server`; `vibe/cli` holds the `vibe` launcher that execs it and the audio helpers the app server's `voice/*` capability uses; `vibe/acp` bridges to the Agent Client Protocol; `vibe/setup` holds auth and onboarding config shared by the app server and `vibe-acp`. Tests live in `tests/` with autouse fixtures in `conftest.py` and test doubles in `tests/stubs/`.
 
+## Customization branch
+
+This is the `customized` branch: this fork's local patches on top of upstream Mistral Vibe. `main` stays a clean mirror of upstream; every local customization — new ones included — lands here as its own commit, and nothing here goes upstream unless the user asks. It carries:
+
+- **Footer prompt-cache gauge** (`vibe/cli-rust/src/ui/bottom_bar.rs`, `footer_gauge.rs`, `footer_fit.rs`): a turn served from the provider prompt cache paints a `cache ▄ 182k·60m` gauge between the usage and context gauges — the cached token count and the minutes left of the one-hour cache window, shrinking with the row. Ported from `vibe/footer-cache-expiry-695da7`, which also ships `scripts/patch-vibe-rs.sh` (default ref `customized`) to build this fork's Rust TUI and swap it into the installed uv-tool vibe.
+- **Transcript page keys** (`vibe/cli-rust/src/input.rs`, `app.rs`): PageUp/PageDown page the conversation transcript one viewport per press; the prompt input's caret paging moved to Shift+PageUp/PageDown. Ported from `vibe/transcript-page-keys`.
+- **Skill `apply-customization-patch`** (`.vibe/skills/apply-customization-patch/`): applies this branch to the local Mistral Vibe installation via `scripts/patch-vibe-rs.sh`.
+
 ## Architecture Decisions
 
 Before architecture-affecting changes, read [0002 Ownership Boundaries](docs/adr/0002-core-engine-and-delivery-surfaces.md) and the matching ADR below. For new agent capabilities, also read [0018](docs/adr/0018-modular-app-server-capabilities.md), including its Runtime/Core scope rule. "Runtime/Core" there means the Unified Harness, not `vibe/core`: extend a `vibe/core` utility that owns a shared format, per [0001](docs/adr/0001-architecture-principles.md). Flag conflicts with ADR direction before implementing. When writing ADRs, follow the `write-vibe-adr` skill.
