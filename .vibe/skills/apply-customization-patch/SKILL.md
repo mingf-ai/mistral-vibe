@@ -6,10 +6,26 @@ description: Load when asked to apply, update, check, or revert this fork's cust
 # Apply customization patch
 
 The `customized` branch of this repo carries this fork's local patches (see
-the repo-root AGENTS.md, "Customization branch"). `scripts/patch-vibe-rs.sh`
-builds that branch's `vibe/cli-rust` and swaps the resulting `vibe-rs` binary
-over the installed uv-tool vibe's bundled binary, keeping a verified stock
-backup (`vibe-rs.stock`) beside it.
+the repo-root AGENTS.md, "Customization branch").
+
+## Fleet hosts (managed by the fai repo's `mistral-vibe` role)
+
+Hosts in the fai repo's `mistral_vibe` group (m13, i9, m11) do NOT use this
+manual flow: the role (~/git/fai, `coding-agents/mistral-vibe/`) deploys
+`~/.vibe/bin/vibe-repatch.sh` with `~/.vibe/etc/vibe-patch.refs` +
+`vibe-repatch.conf` (base `customized`, repo `~/open/mistral-vibe`, per-host
+build worktree), and the launcher shim re-applies the patch after any
+upstream `uv tool upgrade` wipes it. There the update path is the converge:
+`./ansible/mistral-vibe.yaml --limit <host>` from ~/git/fai; `vibe-repatch.sh
+--disable` / `--enable` pauses or resumes the automatic workflow; `--dry`
+reports the decision. Do not run `patch-vibe-rs.sh` by hand on these hosts —
+the repatch machinery owns the binary.
+
+## Manual apply / update (machines outside the fleet)
+
+`scripts/patch-vibe-rs.sh` builds that branch's `vibe/cli-rust` and swaps the
+resulting `vibe-rs` binary over the installed uv-tool vibe's bundled binary,
+keeping a verified stock backup (`vibe-rs.stock`) beside it.
 
 ## Apply / update
 
@@ -36,8 +52,9 @@ backup (`vibe-rs.stock`) beside it.
 ## Gotchas
 
 - Any uv tool upgrade or accepted `vibe update` restores the stock binary —
-  re-run the patch afterwards.
+  re-run the patch afterwards (manual flow), or let the launcher shim's
+  repatch kick handle it (fleet flow).
 - The script replaces only the binary inside the uv tool's `vibe/_bin`
   directory; it never touches `~/.vibe` config or sessions.
 - After new customization commits land on `customized`, re-run the same
-  command to rebuild and swap them in.
+  command (manual) or the converge (fleet) to rebuild and swap them in.
